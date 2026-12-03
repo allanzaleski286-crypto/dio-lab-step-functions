@@ -1,0 +1,36 @@
+
+{
+  "Comment": "Exemplo de workflow para aprovacao de pedidos",
+  "StartAt": "ReceberPedido",
+  "States": {
+    "ReceberPedido": {
+      "Type": "Pass",
+      "Next": "VerificarValor"
+    },
+    "VerificarValor": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.valor",
+          "NumericGreaterThan": 1000,
+          "Next": "RevisaoNecessaria"
+        }
+      ],
+      "Default": "ProcessarPedido"
+    },
+    "RevisaoNecessaria": {
+      "Type": "Pass",
+      "Next": "PedidoAguardandoRevisao"
+    },
+    "ProcessarPedido": {
+      "Type": "Pass",
+      "Next": "PedidoConcluido"
+    },
+    "PedidoAguardandoRevisao": {
+      "Type": "Succeed"
+    },
+    "PedidoConcluido": {
+      "Type": "Succeed"
+    }
+  }
+}
