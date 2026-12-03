@@ -1,0 +1,40 @@
+
+{
+  "Comment": "Exemplo de tratamento de erros",
+  "StartAt": "ProcessarPagamento",
+  "States": {
+    "ProcessarPagamento": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:123456789012:function:ProcessarPagamento",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "TratarErro"
+        }
+      ],
+      "End": true
+    },
+    "TratarErro": {
+      "Type": "Pass",
+      "Result": {
+        "mensagem": "Pagamento nao processado"
+      },
+      "End": true
+    }
+  }
+}
